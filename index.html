@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jowa Calculator 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #e91e63;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            color: #673ab7;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .image-gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .image-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, transform 0.5s ease;
+        }
+        
+        .image-card:hover img {
+            filter: hue-rotate(180deg) saturate(150%);
+            transform: scale(1.1);
+        }
+        
+        .image-card.glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #e91e63, 0 0 20px #e91e63, 0 0 30px #e91e63;
+            }
+            to {
+                box-shadow: 0 0 20px #673ab7, 0 0 30px #673ab7, 0 0 40px #673ab7;
+            }
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #e91e63;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #f8bbd0;
+        }
+        
+        .clickable {
+            color: #673ab7;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .clickable:hover {
+            color: #e91e63;
+        }
+        
+        .result {
+            font-weight: bold;
+            color: #e91e63;
+        }
+        
+        .positive {
+            color: #4caf50;
+        }
+        
+        .negative {
+            color: #f44336;
+        }
+        
+        .summary {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary h2 {
+            color: #673ab7;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .summary p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .voice-btn:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .image-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Jowa Calculator 2026</h1>
+        <p class="subtitle">Ang ultimate calculator para sa bilang ng jowa sa buhay mo!</p>
+    </header>
+    
+    <div class="container">
+        <div class="image-gallery">
+            <div class="image-card glow">
+                <img src="https://picsum.photos/seed/love1/200/200.jpg" alt="Love Image 1" onclick="speak('Ang third party ay tatlong jowa!', 'female')">
+            </div>
+            <div class="image-card glow">
+                <img src="https://picsum.photos/seed/love2/200/200.jpg" alt="Love Image 2" onclick="speak('Ang third wheel ay tatlong jowa!', 'male')">
+            </div>
+            <div class="image-card glow">
+                <img src="https://picsum.photos/seed/love3/200/200.jpg" alt="Love Image 3" onclick="speak('Sa polygamy, isa lang ang jowa!', 'female')">
+            </div>
+            <div class="image-card glow">
+                <img src="https://picsum.photos/seed/love4/200/200.jpg" alt="Love Image 4" onclick="speak('Sa concubinage, isa lang ang jowa!', 'male')">
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <h2 style="text-align: center; color: #673ab7; margin-bottom: 20px;">Jowa Calculation Table 2026</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategorya</th>
+                        <th>Kalkulasyon</th>
+                        <th>Resulta</th>
+                        <th>Paliwanag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Third party', 'female')">Third Party</span></td>
+                        <td>3</td>
+                        <td class="result positive">3 jowa</td>
+                        <td>Ang third party ay katumbas ng tatlong jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Third wheel', 'male')">Third Wheel</span></td>
+                        <td>3</td>
+                        <td class="result positive">3 jowa</td>
+                        <td>Ang third wheel ay katumbas ng tatlong jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Polygamy', 'female')">Polygamy</span></td>
+                        <td>1</td>
+                        <td class="result positive">1 jowa</td>
+                        <td>Sa polygamy, isa lang ang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Concubinage', 'male')">Concubinage</span></td>
+                        <td>1</td>
+                        <td class="result positive">1 jowa</td>
+                        <td>Sa concubinage, isa lang ang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Rebound', 'female')">Rebound</span></td>
+                        <td>1</td>
+                        <td class="result positive">1 jowa</td>
+                        <td>Ang rebound ay katumbas ng isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Initial total', 'male')">Initial Total</span></td>
+                        <td>3 + 3 + 1 + 1 + 1</td>
+                        <td class="result positive">9 jowa</td>
+                        <td>Kabuuan ng mga positive jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Bagong taon bagong ex', 'female')">Bagong Taon Bagong Ex</span></td>
+                        <td>365</td>
+                        <td class="result positive">365 jowa</td>
+                        <td>Ang bagong taon bagong ex ay katumbas ng 365 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Bago vs ex', 'male')">Bago vs Ex</span></td>
+                        <td>1</td>
+                        <td class="result positive">1 jowa</td>
+                        <td>Ang bago vs ex ay katumbas ng isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Leap year calculation', 'female')">Leap Year Calculation</span></td>
+                        <td>365 + 1</td>
+                        <td class="result positive">366 jowa</td>
+                        <td>366 jowa sa leap year</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Total with leap year', 'male')">Total with Leap Year</span></td>
+                        <td>366 + 9</td>
+                        <td class="result positive">375 jowa</td>
+                        <td>Kabuuan kasama ang leap year</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Ex', 'female')">Ex</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang ex ay katumbas ng negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Ex kinasal kay third party', 'male')">Ex Kinasal kay Third Party</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang ex kinasal kay third party ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Ex vs bago', 'female')">Ex vs Bago</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang ex vs bago ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Monogamy', 'male')">Monogamy</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang monogamy ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Bigamy', 'female')">Bigamy</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang bigamy ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Love triangle', 'male')">Love Triangle</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang love triangle ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Utak ni third party', 'female')">Utak ni Third Party</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang utak ni third party ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Adultery', 'male')">Adultery</span></td>
+                        <td>-1</td>
+                        <td class="result negative">-1 jowa</td>
+                        <td>Ang adultery ay negatibong isang jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Seven year itch', 'female')">Seven Year Itch</span></td>
+                        <td>-7</td>
+                        <td class="result negative">2,555 exes</td>
+                        <td>Ang seven year itch para sa kasal ay 2,555 exes na hindi makamove on may third party</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Three month rule', 'male')">Three Month Rule</span></td>
+                        <td>90</td>
+                        <td class="result positive">90 jowa</td>
+                        <td>Ang three month rule bagong taon bagong ex utak ay 90 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Green flag calculation', 'female')">Green Flag Calculation</span></td>
+                        <td>375 + 90</td>
+                        <td class="result positive">465 jowa</td>
+                        <td>375 jowa green flag plus 90 jowa in 90 days move on equals 465 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Final ex calculation', 'male')">Final Ex Calculation</span></td>
+                        <td>2,555 - 465</td>
+                        <td class="result positive">2,090 jowa</td>
+                        <td>2,555 jowas minus 465 exes equals 2,090 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Ten years marriage', 'female')">Ten Years Marriage</span></td>
+                        <td>2,090 x 10</td>
+                        <td class="result positive">20,900 jowa</td>
+                        <td>2,090 jowa in 10 years of marriage polygamy equals 20,900 na jowa move on para kay ex</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Two times move on', 'male')">Two Times Move On</span></td>
+                        <td>365 x 2</td>
+                        <td class="result positive">730 jowas</td>
+                        <td>365 days gusto nina third party iwan si ex hanap iba masaya equals 365 jowa x 2 para 2 times move on equals 730 jowas</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Ten years calculation', 'female')">Ten Years Calculation</span></td>
+                        <td>730 x 365</td>
+                        <td class="result positive">266,450 jowas</td>
+                        <td>730 green flags x 365 jowas equals 266,450 jowas sa loob lang ng 10 years</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 30', 'male')">Age 30</span></td>
+                        <td>30 x 365</td>
+                        <td class="result positive">10,950 jowa</td>
+                        <td>Age 30 x 365 jowa in 365 days equals 10,950 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 40', 'female')">Age 40</span></td>
+                        <td>40 x 365</td>
+                        <td class="result positive">14,600 jowa</td>
+                        <td>Age 40 x 365 jowa equals 14,600 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 50', 'male')">Age 50</span></td>
+                        <td>50 x 365</td>
+                        <td class="result positive">18,250 jowa</td>
+                        <td>Age 50 x 365 jowa equals 18,250 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 60', 'female')">Age 60</span></td>
+                        <td>60 x 365</td>
+                        <td class="result positive">21,900 jowa</td>
+                        <td>Age 60 x 365 jowa equals 21,900 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 70', 'male')">Age 70</span></td>
+                        <td>70 x 365</td>
+                        <td class="result positive">25,550 jowa</td>
+                        <td>Age 70 x 365 jowa equals 25,550 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 80', 'female')">Age 80</span></td>
+                        <td>80 x 365</td>
+                        <td class="result positive">29,200 jowa</td>
+                        <td>Age 80 x 365 jowa equals 29,200 jowa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speak('Age 90', 'male')">Age 90</span></td>
+                        <td>90 x 365</td>
+                        <td class="result positive">32,850 jowa</td>
+                        <td>Age 90 x 365 jowa equals 32,850 jowa</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="summary">
+            <h2>Summary ng Jowa Calculator</h2>
+            <p>Ayon sa mga kalkulasyon, mula sa <span class="highlight">age 30 hanggang 100</span>, ang kabuuang bilang ng jowa ay <span class="highlight">175,200 o 175K</span>. Hindi naman aabot sa isang milyon, pero ok na yun!</p>
+            <p>Ang <span class="highlight">pinakamataas na bilang ng jowa</span> ay mula sa age 90 na may <span class="highlight">32,850 jowa</span>, habang ang <span class="highlight">pinakamababa</span> ay sa age 30 na may <span class="highlight">10,950 jowa</span>.</p>
+            <p>Kung susumahin, ang <span class="highlight">average na bilang ng jowa</span> bawat taon mula age 30 hanggang 90 ay <span class="highlight">2,920 jowa</span> bawat taon.</p>
+            <p>At kung i-multiply mo pa sa <span class="highlight">10 years</span>, ang kabuuang bilang ng jowa ay <span class="highlight">266,450 jowas</span> sa loob lang ng 10 years!</p>
+        </div>
+        
+        <div class="voice-controls">
+            <button class="voice-btn" onclick="speakSummary('female')">Basahin ang Buod (Babae)</button>
+            <button class="voice-btn" onclick="speakSummary('male')">Basahin ang Buod (Lalaki)</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 Jowa Calculator. All rights reserved.</p>
+        <p>Disclaimer: This is just for fun and entertainment purposes only!</p>
+    </footer>
+    
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            console.log("Speech synthesis supported");
+        } else {
+            console.log("Speech synthesis not supported");
+            alert("Ang iyong browser ay hindi suportado ang speech synthesis. Mangyaring gamitin ang modernong browser.");
+        }
+        
+        // Function to speak text
+        function speak(text, gender) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino
+            utterance.lang = 'fil-PH';
+            
+            // Set voice based on gender
+            const voices = window.speechSynthesis.getVoices();
+            let selectedVoice;
+            
+            if (gender === 'female') {
+                // Try to find a female voice
+                selectedVoice = voices.find(voice => voice.name.includes('female') || voice.name.includes('Female') || voice.name.includes('woman') || voice.name.includes('Woman'));
+            } else {
+                // Try to find a male voice
+                selectedVoice = voices.find(voice => voice.name.includes('male') || voice.name.includes('Male') || voice.name.includes('man') || voice.name.includes('Man'));
+            }
+            
+            // If no specific gender voice found, use the default
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            } else {
+                // Use the first available voice as fallback
+                if (voices.length > 0) {
+                    utterance.voice = voices[0];
+                }
+            }
+            
+            // Set speech parameters
+            utterance.rate = 0.9; // Slightly slower for better comprehension
+            utterance.pitch = gender === 'female' ? 1.1 : 0.9; // Slightly higher pitch for female voice
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Function to speak the summary
+        function speakSummary(gender) {
+            const summaryText = "Ayon sa mga kalkulasyon, mula sa age 30 hanggang 100, ang kabuuang bilang ng jowa ay 175,200 o 175K. Hindi naman aabot sa isang milyon, pero ok na yun! Ang pinakamataas na bilang ng jowa ay mula sa age 90 na may 32,850 jowa, habang ang pinakamababa ay sa age 30 na may 10,950 jowa. Kung susumahin, ang average na bilang ng jowa bawat taon mula age 30 hanggang 90 ay 2,920 jowa bawat taon. At kung i-multiply mo pa sa 10 years, ang kabuuang bilang ng jowa ay 266,450 jowas sa loob lang ng 10 years!";
+            
+            speak(summaryText, gender);
+        }
+        
+        // Load voices when the page loads
+        window.addEventListener('load', () => {
+            // Load voices
+            window.speechSynthesis.getVoices();
+            
+            // Add event listener for voices changed
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        });
+        
+        // Add glow effect to images on hover
+        document.querySelectorAll('.image-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.classList.add('glow');
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.classList.remove('glow');
+            });
+        });
+    </script>
+</body>
+</html>
